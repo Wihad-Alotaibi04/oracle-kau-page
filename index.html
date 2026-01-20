@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORACLE × KAU</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #000000 40%, #3A0000 100%);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* Red Main Block */
+.main-block {
+  background: #C40000;
+  border-radius: 20px;
+  padding: 40px 25px;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 0 25px rgba(255,0,0,0.4);
+}
+
+.main-block h2 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 15px;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: nowrap;
+}
+
+.box {
+  background: #1A1A1A;
+  border: 1px solid #3A0000;
+  padding: 14px;
+  border-radius: 10px;
+  width: 68px;
+}
+
+.number {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* Email */
+.email-prompt {
+  font-size: 14px;
+  margin: 12px 0 8px;
+}
+
+input {
+  padding: 12px;
+  width: 80%;
+  max-width: 300px;
+  border-radius: 6px;
+  border: 1px solid #3A0000;
+  background: #1A1A1A;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+button {
+  padding: 12px 22px;
+  background: #FF0000;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  width: 80%;
+  max-width: 300px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #CC0000;
+  transform: scale(1.03);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.message {
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+/* Icons */
+.links-title {
+  margin-top: 24px;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.icon-links {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 14px;
+}
+
+.icon-links a {
+  width: 44px;
+  height: 44px;
+  background: #1A1A1A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.icon-links a:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 14px rgba(255,255,255,0.35);
+}
+
+.icon-links svg {
+  width: 22px;
+  height: 22px;
+  fill: #FFFFFF;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Coming Soon</h1>
+
+<div class="main-block">
+  <h2>ORACLE × KAU</h2>
+
+  <div class="subtitle">
+    A new space begins. Stay informed and don’t miss the start.
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown">
+    <div class="box">
+      <div id="days" class="number">00</div>
+      <div class="label">Days</div>
+    </div>
+    <div class="box">
+      <div id="hours" class="number">00</div>
+      <div class="label">Hours</div>
+    </div>
+    <div class="box">
+      <div id="minutes" class="number">00</div>
+      <div class="label">Minutes</div>
+    </div>
+    <div class="box">
+      <div id="seconds" class="number">00</div>
+      <div class="label">Seconds</div>
+    </div>
+  </div>
+
+  <div id="countdownMsg" class="message"></div>
+
+  <!-- Email -->
+  <div class="email-prompt">Enter your email to stay updated.</div>
+  <input type="email" id="email" placeholder="Email address" autocomplete="email">
+  <br>
+  <button id="notifyBtn" onclick="submitEmail()">Notify Me</button>
+  <div id="msg" class="message"></div>
+
+  <!-- Icons -->
+  <div class="links-title">Connect with us</div>
+  <div class="icon-links">
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/oracle-kau-1137a43a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+       target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24">
+        <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.05c.53-1 1.82-2.2 3.75-2.2 4 0 4.75 2.63 4.75 6V24h-4v-7.2c0-1.7-.03-3.9-2.38-3.9-2.38 0-2.75 1.86-2.75 3.78V24h-4V8z"/>
+      </svg>
+    </a>
+
+    <!-- X -->
+    <a href="https://x.com/oraclekau?s=21&t=Laf01blueInbWEJ41-ysSA"
+       target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24">
+        <path d="M18.2 2H21l-6.6 7.5L22 22h-6.9l-5.4-6.8L3.8 22H1l7.1-8.1L2 2h7l4.9 6.2L18.2 2z"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<script>
+/* Your Google Apps Script Web App URL */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxkqrrPmhnwu_r96lVxDrK0wDtxKgPbidKi9QwL1wPjFx7eJZqbnNl9DfHSR1zGMUo/exec";
+
+/* Countdown: 28 Jan 2026 – 12:00 PM Saudi Time (UTC+3) */
+const launchDate = new Date("2026-01-28T12:00:00+03:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const diff = launchDate - now;
+  const msg = document.getElementById("countdownMsg");
+
+  if (diff <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => (document.getElementById(id).innerText = "00"));
+    msg.innerText = "We’re live!!";
+    return;
+  }
+
+  msg.innerText = "";
+  document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
+  document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+/* Instant "already registered" on the page (same device/browser) */
+const LOCAL_KEY = "oracle_kau_submitted_emails";
+
+function getLocalEmails() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalEmail(email) {
+  const list = getLocalEmails();
+  if (!list.includes(email)) {
+    list.push(email);
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+  }
+}
+
+async function submitEmail() {
+  const emailInput = document.getElementById("email");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("notifyBtn");
+  const email = emailInput.value.trim().toLowerCase();
+
+  if (!email) {
+    msg.innerText = "Please enter your email.";
+    return;
+  }
+  if (!isValidEmail(email)) {
+    msg.innerText = "Please enter a valid email.";
+    return;
+  }
+
+  //If user re-types the same email on this device
+  if (getLocalEmails().includes(email)) {
+    msg.innerText = "You’ve already registered";
+    emailInput.value = "";
+    return;
+  }
+
+  msg.innerText = "Saving...";
+  btn.disabled = true;
+
+  try {
+    // Use no-cors to avoid browser CORS blocks with Apps Script web apps
+    await fetch(ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+
+    // Save locally for instant duplicate message next time
+    saveLocalEmail(email);
+
+    msg.innerText = "You’re registered!";
+    emailInput.value = "";
+  } catch (err) {
+    msg.innerText = "Error saving email.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* Submit on Enter */
+document.getElementById("email").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") submitEmail();
+});
+</script>
+
+</body>
+</html>
