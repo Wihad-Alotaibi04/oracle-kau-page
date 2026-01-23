@@ -202,7 +202,7 @@ button:disabled {
   <div class="links-title">Connect with us</div>
   <div class="icon-links">
     <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/oracle-kau-1137a43a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+    <a href="https://www.linkedin.com/in/oracle-kau-1137a43a6/"
        target="_blank" rel="noopener" aria-label="LinkedIn">
       <svg viewBox="0 0 24 24">
         <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.05c.53-1 1.82-2.2 3.75-2.2 4 0 4.75 2.63 4.75 6V24h-4v-7.2c0-1.7-.03-3.9-2.38-3.9-2.38 0-2.75 1.86-2.75 3.78V24h-4V8z"/>
@@ -210,20 +210,26 @@ button:disabled {
     </a>
 
     <!-- X -->
-    <a href="https://x.com/oraclekau?s=21&t=Laf01blueInbWEJ41-ysSA"
+    <a href="https://x.com/28_01_26"
        target="_blank" rel="noopener" aria-label="X">
       <svg viewBox="0 0 24 24">
         <path d="M18.2 2H21l-6.6 7.5L22 22h-6.9l-5.4-6.8L3.8 22H1l7.1-8.1L2 2h7l4.9 6.2L18.2 2z"/>
+      </svg>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@oracle_kau"
+       target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24">
+        <!-- Simple TikTok-style note -->
+        <path d="M14 3v10.2c-.6-.3-1.3-.4-2-.4-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4V8.1c1.2 1 2.7 1.6 4 1.7V6.9c-1.6-.1-3.2-1.4-3.6-3.9H14z"/>
       </svg>
     </a>
   </div>
 </div>
 
 <script>
-/* Your Google Apps Script Web App URL */
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbxkqrrPmhnwu_r96lVxDrK0wDtxKgPbidKi9QwL1wPjFx7eJZqbnNl9DfHSR1zGMUo/exec";
-
-/* Countdown: 28 Jan 2026 – 12:00 PM Saudi Time (UTC+3) */
 const launchDate = new Date("2026-01-28T12:00:00+03:00").getTime();
 
 function updateCountdown() {
@@ -250,7 +256,6 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
-/* Instant "already registered" on the page (same device/browser) */
 const LOCAL_KEY = "oracle_kau_submitted_emails";
 
 function getLocalEmails() {
@@ -284,7 +289,6 @@ async function submitEmail() {
     return;
   }
 
-  //If user re-types the same email on this device
   if (getLocalEmails().includes(email)) {
     msg.innerText = "You’ve already registered";
     emailInput.value = "";
@@ -295,7 +299,6 @@ async function submitEmail() {
   btn.disabled = true;
 
   try {
-    // Use no-cors to avoid browser CORS blocks with Apps Script web apps
     await fetch(ENDPOINT, {
       method: "POST",
       mode: "no-cors",
@@ -303,7 +306,6 @@ async function submitEmail() {
       body: JSON.stringify({ email })
     });
 
-    // Save locally for instant duplicate message next time
     saveLocalEmail(email);
 
     msg.innerText = "You’re registered!";
@@ -315,7 +317,6 @@ async function submitEmail() {
   }
 }
 
-/* Submit on Enter */
 document.getElementById("email").addEventListener("keydown", (e) => {
   if (e.key === "Enter") submitEmail();
 });
